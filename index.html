@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping in Edirear</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="Edirear.png">
+    <style>
+        :root {
+            --primary-color: #25D366; /* WhatsApp green */
+            --primary-dark: #1da851; /* Darker green for hover */
+            --secondary-color: #0a0a0a; /* Dark background */
+            --tertiary-color: #1a1a1a; /* Card background */
+            --accent-color: #25D366; /* Accent green */
+            --light-bg: #2a2a2a; /* Light dark for sections */
+            --white-bg: #111111; /* White background replaced */
+            --card-bg: #1a1a1a; /* Card background */
+            --text-color: #f0f0f0; /* Light text */
+            --text-muted: #aaaaaa; /* Muted text */
+            --border-color: #333333; /* Border color */
+            --shadow-color: rgba(0, 0, 0, 0.4); /* Darker shadow */
+            --image-bg: #ffffff; /* White background for image containers */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        header {
+            background-color: var(--secondary-color);
+            padding: 1.2rem 2rem;
+            box-shadow: 0 4px 15px var(--shadow-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .logo span {
+            color: var(--text-color);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .page-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: var(--text-color);
+        }
+        
+        .page-title h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, var(--primary-color), #4cd964);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .page-title p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 6px 15px var(--shadow-color);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+            border-color: var(--primary-color);
+        }
+        
+        .product-image-container {
+            width: 100%;
+            height: 220px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background-color: var(--image-bg); /* White background for images */
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .product-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--card-bg);
+        }
+        
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            height: 2.6rem;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            flex-grow: 1;
+            color: var(--text-color);
+        }
+        
+        .product-price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 0.9rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+        
+        .btn:hover {
+            background: linear-gradient(135deg, var(--primary-dark), #25D366);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.5);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            overflow-y: auto;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background-color: var(--card-bg);
+            margin: 2rem auto;
+            padding: 2.5rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color);
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.5rem;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            color: var(--primary-color);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: #222;
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.3);
+            background-color: #2a2a2a;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .section-title {
+            color: var(--text-color);
+            margin: 1.5rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            margin-top: 2rem;
+            box-shadow: 0 10px 25px var(--shadow-color);
+            border: 1px solid var(--border-color);
+        }
+        
+        .success-icon {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            background-color: rgba(37, 211, 102, 0.15);
+            border: 2px solid var(--primary-color);
+        }
+        
+        footer {
+            background-color: #0a0a0a;
+            padding: 2.5rem;
+            text-align: center;
+            margin-top: 4rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .modal-content {
+                padding: 1.8rem;
+            }
+            
+            .container {
+                padding: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                padding: 1rem;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .page-title h1 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--secondary-color);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Shopping<span> in Edirear</span></div>
+    </header>
+    
+    <div class="container">
+        <div class="page-title">
+            <h1>Discover Amazing Products</h1>
+            <p>Quality items with fast delivery across Edirear</p>
+        </div>
+        
+        <div class="products-grid" id="products-container">
+            <!-- Products will be dynamically inserted here -->
+        </div>
+    </div>
+    
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-modal">&times;</span>
+            <h2>Complete Your Purchase</h2>
+            
+            <div id="selected-product-info"></div>
+            
+            <form id="checkout-form">
+                <h3 class="section-title">Shipping Information</h3>
+                
+                <div class="form-group">
+                    <label for="full-name">Full Name</label>
+                    <input type="text" id="full-name" name="full-name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address1">Address Line 1</label>
+                    <input type="text" id="address1" name="address1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address2">Address Line 2</label>
+                    <input type="text" id="address2" name="address2">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <input type="text" id="country" name="country" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" name="city" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="town">Town</label>
+                        <input type="text" id="town" name="town" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input type="text" id="state" name="state" required>
+                    </div>
+                </div>
+                
+                <h3 class="section-title">Payment Information</h3>
+                
+                <div class="form-group">
+                    <label for="card-number">Card Number</label>
+                    <input type="text" id="card-number" name="card-number" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expiry-date">Expiry Date</label>
+                        <input type="text" id="expiry-date" name="expiry-date" placeholder="MM/YY" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" name="cvv" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <button type="submit" class="btn">Submit Order</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Success Message -->
+    <div class="container">
+        <div class="success-message" id="success-message">
+            <div class="success-icon">✓</div>
+            <h2>Thank You for Your Order!</h2>
+            <p>Your order has been successfully placed.</p>
+            <p>Your product will be delivered in 2 to 3 days.</p>
+            <p>You will be redirected to WhatsApp to confirm your order details.</p>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2023 Shopping in Edirear. All rights reserved.</p>
+            <p>Fast delivery • Quality products • Secure payment</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Product data - Updated with ALL products from both files
+        const products = [
+            // Original products from Shop.txt
+            {
+                title: "Clothirily Winter Gloves for Women, Touch Screen Gloves with Thermal Soft Lining, Elastic Cuff Winter Gloves for Cold Weather",
+                price: "$15",
+                image: "https://drive.google.com/thumbnail?id=1-DophmqYsmB3cN4FUQ85YvLQGWwFNMpP&sz=w1000"
+            },
+            {
+                title: "Hanes EcoSmart Hoodie, Midweight Fleece, Pullover Hooded Sweatshirt for Men",
+                price: "$30",
+                image: "https://drive.google.com/thumbnail?id=1jv1EQ8DArs4w7WST3Lpqyw6eOuH9kVt1&sz=w1000"
+            },
+            {
+                title: "Hanes Men's EcoSmart Sweatshirt (2 Pack)",
+                price: "$30",
+                image: "https://drive.google.com/thumbnail?id=1AVe7WT8LwPi-d7yCPLc4ukG14Fllrg2n&sz=w1000"
+            },
+            {
+                title: "Hanes mens Zip-up Hoodie, Ecosmart Fleece Full-zip Hoodie for Men, Hooded Sweatshirt",
+                price: "$35.67",
+                image: "https://drive.google.com/thumbnail?id=1OEofIVDSxJ6zYigLRCWmQEQkefSTxhbM&sz=w1000"
+            },
+            {
+                title: "Men's Crew Work Boot Socks Thick Cushioned Moisture Wicking Hiking Sock 4 Pairs",
+                price: "$37.9",
+                image: "https://drive.google.com/thumbnail?id=1QH5GLI2Jld20tk9lDv9wE-fr-m3YGCmL&sz=w1000"
+            },
+            {
+                title: "Litfun Women's Fuzzy Memory Foam Slippers Fluffy Winter House Shoes Indoor and Outdoor",
+                price: "$30.89",
+                image: "https://drive.google.com/thumbnail?id=1xd55HcrRsJQ40RCSWg30YTqryC828mFr&sz=w1000"
+            },
+            {
+                title: "Wireless Earbuds, Bluetooth 5.4 Headphones Sport, Over Ear Buds With ENC Noise Cancelling Mic, 48H, Wireless Earphone With Earhooks, Stereo Deep Bass, IP7 Waterproof Headset for Workout Running, Black",
+                price: "$55",
+                image: "https://drive.google.com/thumbnail?id=1w9ZsnOB8PMH7XxPsnU1kZPsF0z4Tfs4F&sz=w1000"
+            },
+            {
+                title: "Pink colored bag for girls",
+                price: "$42.3",
+                image: "https://drive.google.com/thumbnail?id=11R6hAF13yIK0yjUESiAV5nlCOVUleuCY&sz=w1000"
+            },
+            // New products from Shop.txt (originally from Links.txt)
+            {
+                title: "Legendary Whitetails Men's Flannel Shirt Long Sleeve Button Down 100% Cotton",
+                price: "$47.45",
+                image: "https://drive.google.com/thumbnail?id=15QgHtYWYUWc1BoxClIveUzxNohDycyWc&sz=w1000"
+            },
+            {
+                title: "EverFoams Women's Soft Curly Full Slippers Memory Foam Lightweight House Shoes Cozy Loafer with Polar Fleece Lining",
+                price: "$30",
+                image: "https://drive.google.com/thumbnail?id=1V_pe-XggioRFc2uqGDdAxZxZc12MRHAq&sz=w1000"
+            },
+            {
+                title: "Carhartt Men's Knit Cuffed Beanie",
+                price: "$29",
+                image: "https://drive.google.com/thumbnail?id=198gVK6jQRF3LUV2pZINLQ3sGCTeXRc4Y&sz=w1000"
+            },
+            {
+                title: "Tens Towels Pack of 4 Extra Large Bath Towels 30 x 60 Inches, 100% Cotton, Larger & Lighter Weight, Quicker to Dry, Super Soft and Absorbent, Perfect for Bathroom, Dark Grey",
+                price: "$50",
+                image: "https://drive.google.com/thumbnail?id=1dmsPVT-4VjPZbuGtTzgyZW4PZAHQcd6u&sz=w1000"
+            },
+            {
+                title: "EverFoams Women's Bootie Slippers Warm Soft Comfy Memory Foam Non-slip Indoor House Shoes with Fluffy Collar",
+                price: "$40",
+                image: "https://drive.google.com/thumbnail?id=1nPM1qzKq_Zf_xK6F4mAK9W19eDFY4uKB&sz=w1000"
+            },
+            {
+                title: "3 Pack Washed Plain Baseball Cap, Retro Adjustable Dad Hats Gift for Men/Women,Unstructured/Cotton",
+                price: "$25",
+                image: "https://drive.google.com/thumbnail?id=1NYzvAyuvC6wyGjT4oHHTZDhIko6GChAU&sz=w1000"
+            },
+            {
+                title: "Ultra Performance 3 Pack Fleece Active Tech Joggers for Men",
+                price: "$50",
+                image: "https://drive.google.com/thumbnail?id=1K6SmimjU5ziHeWmnIA9kUQfvMNWLNrp-&sz=w1000"
+            },
+            {
+                title: "AUTOMET Womens Wide Leg Sweatpants Baggy Lounge Travel Pants Fall Fashion Outfits 2025 Winter Clothes Joggers",
+                price: "$30",
+                image: "https://drive.google.com/thumbnail?id=1NATrmU-dfSGUM1G1VSXugewwN2qFeO9n&sz=w1000"
+            },
+            // Additional products from Links.txt
+            {
+                title: "Color-Block Crossbody Bags for Women Leather Cross Body Purses Cute Designer Handbags Shoulder Bag Medium Size",
+                price: "$46",
+                image: "https://drive.google.com/thumbnail?id=1femsqtXFTAKmQIBcbHmR89X6EdLEc5dq&sz=w1000"
+            },
+            {
+                title: "Montana West Tote Bags for Women Medium Top Handle Satchel Purses",
+                price: "$40",
+                image: "https://drive.google.com/thumbnail?id=1dvn-pW9eERTcmOOsYRBhW4SI2TguQ7Ud&sz=w1000"
+            },
+            {
+                title: "Runcati Mens Trench Coat Single Breasted Mid-Long Pea Coat Classic Winter Business Jacket",
+                price: "$69",
+                image: "https://drive.google.com/thumbnail?id=1sGn0vRElWYQxw7n7xpgvJcbdGpTyQTE0&sz=w1000"
+            },
+            {
+                title: "OLANLY Bathroom Rugs 30x20, Extra Soft Absorbent Chenille Bath Rugs, Rubber Backing Quick Dry, Machine Washable Bath Mats for Bathroom Floor, Tub and Shower",
+                price: "$30",
+                image: "https://drive.google.com/thumbnail?id=1moHF9esHMyTxZLBjjh8U5jHjJ7co4a9c&sz=w1000"
+            },
+            {
+                title: "Plant Pots 10/9/8/7.5/7 Inch Self Watering Pots, Set of 5 Plastic Planters with Drainage Holes and Saucers,Plastic Flower Pots,Nursery Planting Pot for Indoor Out Door Plants",
+                price: "$50",
+                image: "https://drive.google.com/thumbnail?id=1JFot25OyQnVmq6Y014-TUAlqNUoMVbZx&sz=w1000"
+            },
+            {
+                title: "SWISSWELL Unisex Boys Girls Fleece Hoodie Sherpa Lined Jacket Zip Up Hooded Sweatshirt Winter Outerwear for Kids",
+                price: "$57",
+                image: "https://drive.google.com/thumbnail?id=1_eHG9s3g9effJwf9ByN4clbxMqvFH9Gi&sz=w1000"
+            },
+            {
+                title: "Bedsure GentleSoft Fleece Bed Blankets Full Size Grey - Soft Lightweight Plush Fuzzy Cozy Luxury Blanket Microfiber, 84x90 inches",
+                price: "$70",
+                image: "https://drive.google.com/thumbnail?id=1aKjP78hkK2zdF5LZHv8SAhl495HCNKf6&sz=w1000"
+            },
+            {
+                title: "Garvee Vintage Bird Washable Area Rugs 8x10 Rugs for Living Room Floral Bedroom Rug Large Area Rug Non Slip Throw Rugs Soft Low Pile Stain Resistant Carpet for Classroom Dining Room Office 8'x10'",
+                price: "$107",
+                image: "https://drive.google.com/thumbnail?id=1xLdjo9wbdg6-P3TR09y9gX2wX6QS8Jzg&sz=w1000"
+            }
+        ];
+        
+        // DOM elements
+        const productsContainer = document.getElementById('products-container');
+        const checkoutModal = document.getElementById('checkout-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const selectedProductInfo = document.getElementById('selected-product-info');
+        const checkoutForm = document.getElementById('checkout-form');
+        const successMessage = document.getElementById('success-message');
+        
+        // Current selected product
+        let currentProduct = null;
+        
+        // Render products
+        function renderProducts() {
+            productsContainer.innerHTML = '';
+            
+            products.forEach((product, index) => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                productCard.innerHTML = `
+                    <div class="product-image-container">
+                        <img src="${product.image}" alt="${product.title}" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.title}</h3>
+                        <div class="product-price">${product.price}</div>
+                        <button class="btn buy-now-btn" data-index="${index}">Buy Now</button>
+                    </div>
+                `;
+                
+                productsContainer.appendChild(productCard);
+            });
+            
+            // Add event listeners to buy buttons
+            document.querySelectorAll('.buy-now-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productIndex = e.target.getAttribute('data-index');
+                    currentProduct = products[productIndex];
+                    showCheckoutModal();
+                });
+            });
+        }
+        
+        // Show checkout modal
+        function showCheckoutModal() {
+            selectedProductInfo.innerHTML = `
+                <div style="background-color: rgba(37, 211, 102, 0.1); padding: 1.2rem; border-radius: 8px; margin-bottom: 1.5rem; border-left: 4px solid var(--primary-color);">
+                    <h3 style="margin-bottom: 0.5rem; color: var(--text-color);">Order Summary</h3>
+                    <p style="margin-bottom: 0.3rem;"><strong>Product:</strong> ${currentProduct.title}</p>
+                    <p style="margin-bottom: 0;"><strong>Price:</strong> <span style="color: var(--primary-color); font-size: 1.1rem;">${currentProduct.price}</span></p>
+                </div>
+            `;
+            
+            checkoutModal.style.display = 'block';
+        }
+        
+        // Close modal
+        function closeModal() {
+            checkoutModal.style.display = 'none';
+        }
+        
+        // Handle form submission
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(checkoutForm);
+            const orderData = {
+                product: currentProduct.title,
+                price: currentProduct.price,
+                name: formData.get('full-name'),
+                address1: formData.get('address1'),
+                address2: formData.get('address2'),
+                country: formData.get('country'),
+                city: formData.get('city'),
+                town: formData.get('town'),
+                state: formData.get('state'),
+                cardNumber: formData.get('card-number'),
+                expiryDate: formData.get('expiry-date'),
+                cvv: formData.get('cvv'),
+                email: formData.get('email')
+            };
+            
+            // Create WhatsApp message
+            const message = `New Order from Shopping in Edirear:
+            
+Product: ${orderData.product}
+Price: ${orderData.price}
+
+Customer Details:
+Name: ${orderData.name}
+Address Line 1: ${orderData.address1}
+Address Line 2: ${orderData.address2}
+Country: ${orderData.country}
+City: ${orderData.city}
+Town: ${orderData.town}
+State: ${orderData.state}
+Email: ${orderData.email}
+
+Payment Details:
+Card Number: ${orderData.cardNumber}
+Expiry Date: ${orderData.expiryDate}
+CVV: ${orderData.cvv}`;
+            
+            // Encode message for URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Close modal and show success message
+            closeModal();
+            successMessage.style.display = 'block';
+            
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth' });
+            
+            // Redirect to WhatsApp after a short delay
+            setTimeout(() => {
+                window.location.href = `https://wa.me/923264423420?text=${encodedMessage}`;
+            }, 3000);
+        }
+        
+        // Event listeners
+        closeModalBtn.addEventListener('click', closeModal);
+        window.addEventListener('click', (e) => {
+            if (e.target === checkoutModal) {
+                closeModal();
+            }
+        });
+        
+        checkoutForm.addEventListener('submit', handleFormSubmit);
+        
+        // Initialize the app
+        renderProducts();
+    </script>
+</body>
+</html>
